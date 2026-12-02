@@ -1,0 +1,32 @@
+name: exTipjar
+version: '${version}'
+description: A lightweight, tipjar plugin backed by Vault.
+
+main: github.io.vv1sion.exTipjar.ExTipjar
+api-version: '1.21'
+folia-supported: true
+load: POSTWORLD
+website: github.com/vv1sion
+
+authors: [ vv1sion ]
+
+softdepend: [ Vault ]
+
+commands:
+  tipjar:
+    aliases: [ etj ]
+    description: Manage TipJars.
+
+permissions:
+  tipjar.place:
+    description: Allows placing a TipJar.
+    default: true
+  tipjar.donate:
+    description: Allows donating to other players' TipJars.
+    default: true
+  tipjar.admin:
+    description: Allows all TipJar subcommands and breaking others' TipJars.
+    default: op
+  tipjar.migrate:
+    description: Allows importing TipJars from a legacy plugin's database. Destructive, one-time use - grant explicitly.
+    default: false

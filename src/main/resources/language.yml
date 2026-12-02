@@ -1,0 +1,128 @@
+prefix: "&7[&6TipJar&7] "
+
+hologram:
+  text: "&6&lDonate me"
+  text-server: "&6&lDonate to the Community"
+
+item:
+  name: "&6&lTip Jar"
+  lore:
+    - "&7Place me to start"
+    - "&7collecting donations."
+
+gui:
+  donate:
+    title: "&8Donate to <owner>"
+    amount-button:
+      name: "&a<amount>"
+      lore:
+        - "&7Click to donate &a<amount>&7."
+        - ""
+        - "&7Your balance: &e<balance>"
+    info:
+      name: "&6<owner>"
+      lore:
+        - "&7Collected so far: &e<collected>"
+    custom-amount:
+      name: "&bEnter a custom amount"
+      lore:
+        - "&7Click and type an amount in chat."
+    filler:
+      name: " "
+  collect:
+    title: "&8Your Tip Jar"
+    balance:
+      name: "&6Collected: &e<collected>"
+      lore:
+        - "&7Click to withdraw everything."
+    empty:
+      name: "&7No donations yet"
+      lore:
+        - "&7Your Tip Jar is empty."
+  help:
+    title: "&8TipJar — Commands"
+    give:
+      name: "&6/tipjar give <player> [amount]"
+      lore:
+        - "&7Gives a player Tip Jar items."
+    list:
+      name: "&6/tipjar list [player]"
+      lore:
+        - "&7Lists all jars owned by a player."
+        - "&7No argument: your own."
+    tp:
+      name: "&6/tipjar tp <player> <id>"
+      lore:
+        - "&7Teleports you to a jar."
+        - "&7Find the ID via &f/tipjar list&7."
+    cleanup:
+      name: "&6/tipjar cleanup"
+      lore:
+        - "&7Removes orphaned holograms"
+        - "&7in loaded chunks."
+    reload:
+      name: "&6/tipjar reload"
+      lore:
+        - "&7Reloads config.yml and"
+        - "&7language.yml."
+    admin:
+      name: "&6/tipjar admin"
+      lore:
+        - "&7Toggles admin mode."
+        - "&7While active, right-clicking any"
+        - "&7jar opens its management GUI."
+    server:
+      name: "&6/tipjar server"
+      lore:
+        - "&7Creates a server-owned Tip Jar"
+        - "&7at the block you're looking at."
+    migrate:
+      name: "&6/tipjar migrate <source>"
+      lore:
+        - "&7Imports Tip Jars from a legacy"
+        - "&7plugin's database, e.g. tipme."
+
+messages:
+  placed: "<prefix>&aTip Jar placed."
+  broken: "<prefix>&aTip Jar broken. &e<amount> &apaid out."
+  donate:
+    success: "<prefix>&aYou donated &e<amount> &ato <owner>."
+    received: "<prefix>&6<donor> &adonated &e<amount> &ato you."
+    not-enough: "<prefix>&cYou don't have enough balance."
+    below-min: "<prefix>&cMinimum donation is &e<min>&c."
+    above-max: "<prefix>&cMaximum donation is &e<max>&c."
+    self: "<prefix>&cYou can't donate to yourself."
+    failed: "<prefix>&cTransaction failed."
+    enter-amount: "<prefix>&eType the amount you want to donate in chat, or type &ccancel&e to abort."
+    cancelled: "<prefix>&7Donation cancelled."
+  collect:
+    success: "<prefix>&a<amount> withdrawn."
+    empty: "<prefix>&cYour Tip Jar is empty."
+    failed: "<prefix>&cWithdrawal failed, nothing was deducted."
+  errors:
+    no-permission: "<prefix>&cYou don't have permission to do that."
+    not-owner: "<prefix>&cThis isn't your Tip Jar."
+    limit-reached: "<prefix>&cYou've already placed &e<max> &cTip Jars."
+    player-only: "<prefix>&cPlayers only."
+    unknown-player: "<prefix>&cPlayer not found."
+    invalid-number: "<prefix>&cInvalid number."
+    no-target-block: "<prefix>&cLook at a block to place the server jar on."
+    place-failed: "<prefix>&cCouldn't save your Tip Jar, the item was returned."
+  migrate:
+    unknown-source: "<prefix>&cUnknown migration source '<source>'. Available: <available>."
+    started: "<prefix>&7Migrating from &6<source>&7, this may take a moment..."
+    done: "<prefix>&aMigration finished: &e<migrated> &amigrated, &e<merged> &amerged into existing jars, &e<skipped> &askipped (already migrated), &e<failed> &afailed. See console for details."
+    failed: "<prefix>&cMigration failed: <reason>. See console for details."
+  command:
+    usage: "<prefix>&7/tipjar &6give|list|tp|cleanup|reload|admin|server|migrate"
+    given: "<prefix>&a<amount>x Tip Jar given to <player>."
+    received-item: "<prefix>&aYou received <amount>x Tip Jar."
+    list-header: "<prefix>&7Tip Jars owned by &6<player>&7:"
+    list-entry: "&7- &f<world> &7<x>, <y>, <z> &8| &e<collected> &8| &7<id>"
+    list-empty: "<prefix>&7No Tip Jars found."
+    teleported: "<prefix>&aTeleported."
+    cleanup-done: "<prefix>&a<amount> orphaned holograms removed."
+    reloaded: "<prefix>&aConfiguration reloaded."
+    admin-mode-on: "<prefix>&aAdmin mode enabled — you can now manage any jar."
+    admin-mode-off: "<prefix>&7Admin mode disabled."
+    server-created: "<prefix>&aServer Tip Jar created at &e<x>, <y>, <z>&a."
